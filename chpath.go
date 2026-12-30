@@ -30,11 +30,11 @@ func init() {
 	flag.BoolVar(&help, "help", false, "print usage and exit")
 }
 
-func log(f string, a ...interface{}) {
+func log(f string, a ... any) {
 	fmt.Fprintf(os.Stderr, f+"\n", a...)
 }
 
-func warn(f string, a ...interface{}) {
+func warn(f string, a ... any) {
 	if verbose {
 		log("WARNING: "+f, a...)
 	}
